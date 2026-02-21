@@ -1,0 +1,12 @@
+{
+  "tech": [
+    "AMZN", "AAPL", "META", "NFLX", "GOOG", "MSFT", 
+    "PLTR", "NVDA", "AMD", "SHOP", "RDDT", "SNOW", "OKTA", "ZS"
+  ],
+  "finance": [
+    "BAC", "JPM", "SOFI", "C", "V", "HOOD"
+  ],
+  "other": [
+    "NKE", "DIS", "SPOT", "HIMS", "XOM", "T", "U", "WMT", "TSLA", "QQQ", "SPY"
+  ]
+}
