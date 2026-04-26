@@ -1,15 +1,16 @@
 {
   "market_conditions": {
-    "vix_max": 30,
-    "ath_buffer_percent": 5,
-    "skip_earnings_within_dte": true
+    "vix_min": 15,
+    "vix_max": 30
   },
   "quality_filters": {
     "debt_equity_max": 1.5,
-    "fcf_positive": true,
+    "debt_equity_exempt_categories": ["finance"],
+    "debt_equity_exempt_symbols": ["QQQ", "SPY"],
     "price_above_200ema": true,
+    "ath_buffer_percent": 5,
     "iv_min_percent": 25,
-    "iv_max_percent": 45
+    "iv_max_percent": 55
   },
   "contract_params": {
     "dte_min": 30,
@@ -18,12 +19,11 @@
     "delta_min": 0.20,
     "delta_max": 0.30,
     "otm_min_percent": 5,
-    "return_min_percent": 2.5
+    "return_min_percent": 2.5,
+    "earnings_warn": true
   },
-  "constraints": {
-    "max_per_category": 3,
-    "max_per_week": 3,
-    "top_n": 6
+  "output": {
+    "near_misses_count": 5
   },
   "exit_strategy": {
     "profit_target_percent": 50

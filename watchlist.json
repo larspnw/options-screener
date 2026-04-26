@@ -7,6 +7,7 @@
     "BAC", "JPM", "SOFI", "C", "V", "HOOD"
   ],
   "other": [
-    "NKE", "DIS", "SPOT", "HIMS", "XOM", "T", "U", "WMT", "TSLA", "QQQ", "SPY"
+    "NKE", "DIS", "SPOT", "HIMS", "XOM", "T", "U", "WMT", "TSLA", "QQQ", "SPY",
+    "CAT", "CHWY", "COST", "CVX", "GEV", "MDLZ", "STZ"
   ]
 }
