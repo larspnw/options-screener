@@ -486,18 +486,8 @@ class OptionsScreener:
         if prices is None:
             return "❌ Could not fetch market data"
 
-        passing_count = 0
-        for ticker_info in all_tickers:
-            symbol = ticker_info["symbol"]
-            category = ticker_info["category"]
-            try:
-                current_price = prices[symbol].iloc[-1] if symbol in prices else None
-                if current_price:
-                    passed, _ = self._filter_quality(symbol, current_price, category)
-                    if passed:
-                        passing_count += 1
-            except:
-                pass
+        # Count stocks with valid price data (skip per-stock quality filters — too slow for summary)
+        price_count = sum(1 for s in symbols if s in prices and prices[s] is not None)
 
         if vix is None:
             vix_line = "**VIX:** unavailable ⚠️"
@@ -511,7 +501,7 @@ class OptionsScreener:
         summary = f"""**OPTIONS ENVIRONMENT CHECK**
 
 {vix_line}
-**Passing stocks:** {passing_count}/{len(symbols)} (quality filters)
+**Watchlist:** {price_count}/{len(symbols)} stocks with price data
 
 Run `./options-screener/run.sh` for full analysis.
 """
